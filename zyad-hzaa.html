@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zyad Hzaa — Freelance Social Media &amp; Digital Marketing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=Reem+Kufi:wght@400;500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14181f;
+    --ink-soft:#1c222c;
+    --ink-line:#2b3340;
+    --parchment:#ede7d9;
+    --parchment-dim:#a9a394;
+    --gold:#c9a227;
+    --gold-soft:#e3c866;
+    --teal:#3f8272;
+    --brick:#b5533c;
+    --display: 'Newsreader', serif;
+    --kufi: 'Reem Kufi', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--parchment);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--gold-soft); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--gold-soft); outline-offset:3px;}
+
+  .wrap{max-width:920px; margin:0 auto; padding:0 28px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:96px 0 72px;
+    border-bottom:1px solid var(--ink-line);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(600px 300px at 85% -10%, rgba(201,162,39,0.14), transparent 70%),
+      radial-gradient(500px 260px at -10% 110%, rgba(63,130,114,0.14), transparent 70%);
+    pointer-events:none;
+  }
+  .monogram{
+    width:76px; height:76px;
+    border:1px solid var(--gold);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--kufi);
+    font-size:2.1rem;
+    color:var(--gold-soft);
+    margin-bottom:28px;
+    background:var(--ink-soft);
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:0.78rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold-soft);
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow .ar{
+    font-family:var(--kufi);
+    letter-spacing:0;
+    font-size:0.95rem;
+    color:var(--parchment-dim);
+  }
+  h1.name{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(2.6rem, 6vw, 4.2rem);
+    line-height:1.05;
+    margin:14px 0 6px;
+    color:var(--parchment);
+  }
+  .role{
+    font-family:var(--display);
+    font-style:italic;
+    font-weight:400;
+    font-size:clamp(1.1rem, 2.4vw, 1.5rem);
+    color:var(--gold-soft);
+    margin-bottom:22px;
+  }
+  .tagline{
+    max-width:56ch;
+    color:var(--parchment-dim);
+    font-size:1.02rem;
+    margin-bottom:30px;
+  }
+  .contact-row{
+    display:flex; flex-wrap:wrap; gap:12px;
+  }
+  .chip{
+    font-family:var(--mono);
+    font-size:0.85rem;
+    padding:9px 16px;
+    border:1px solid var(--ink-line);
+    border-radius:999px;
+    color:var(--parchment);
+    display:inline-flex; align-items:center; gap:8px;
+    transition:border-color .2s, background .2s;
+  }
+  .chip:hover{border-color:var(--gold); background:var(--ink-soft); text-decoration:none;}
+  .chip.solid{
+    background:var(--gold); color:var(--ink); border-color:var(--gold); font-weight:600;
+  }
+  .chip.solid:hover{background:var(--gold-soft);}
+
+  /* ---------- SECTION / MARGINALIA ---------- */
+  section{
+    position:relative;
+    padding:64px 0 64px 96px;
+    border-bottom:1px solid var(--ink-line);
+    opacity:0; transform:translateY(16px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  section.in-view{opacity:1; transform:translateY(0);}
+  section:last-of-type{border-bottom:none;}
+  .marginalia{
+    position:absolute;
+    left:0; top:64px;
+    writing-mode:vertical-rl;
+    transform:rotate(180deg);
+    font-family:var(--kufi);
+    font-size:1.3rem;
+    letter-spacing:3px;
+    color:var(--gold);
+    opacity:0.8;
+  }
+  .section-head{
+    display:flex; align-items:baseline; gap:14px; margin-bottom:26px;
+  }
+  .section-num{
+    font-family:var(--mono); font-size:0.8rem; color:var(--parchment-dim);
+  }
+  h2{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:1.9rem;
+    color:var(--parchment);
+  }
+  .lede{
+    max-width:64ch;
+    color:var(--parchment-dim);
+    font-size:1.02rem;
+    margin-bottom:8px;
+  }
+
+  /* ---------- EXPERIENCE ---------- */
+  .exp-item{
+    padding:20px 0;
+    border-top:1px solid var(--ink-line);
+    display:grid;
+    grid-template-columns: 1fr;
+    gap:6px;
+  }
+  .exp-item:first-of-type{border-top:none;}
+  .exp-role{font-family:var(--display); font-size:1.2rem; color:var(--parchment); font-weight:600;}
+  .exp-org{font-family:var(--mono); font-size:0.82rem; color:var(--teal); text-transform:uppercase; letter-spacing:0.06em;}
+  .exp-desc{color:var(--parchment-dim); font-size:0.96rem; max-width:64ch; margin-top:4px;}
+
+  /* ---------- SKILLS ---------- */
+  .skill-grid{display:flex; flex-wrap:wrap; gap:10px;}
+  .skill-tag{
+    font-family:var(--mono);
+    font-size:0.85rem;
+    padding:8px 14px;
+    border:1px solid var(--ink-line);
+    border-radius:6px;
+    color:var(--parchment);
+    transition:border-color .2s, color .2s, transform .2s;
+  }
+  .skill-tag:hover{border-color:var(--gold); color:var(--gold-soft); transform:translateY(-2px);}
+
+  /* ---------- LANGUAGES ---------- */
+  .lang-row{display:flex; flex-direction:column; gap:18px; max-width:420px;}
+  .lang-item{display:grid; grid-template-columns:110px 1fr; align-items:center; gap:14px;}
+  .lang-name{font-family:var(--display); font-size:1.05rem;}
+  .lang-bar{height:6px; background:var(--ink-line); border-radius:4px; overflow:hidden;}
+  .lang-fill{height:100%; background:var(--gold);}
+  .lang-label{font-family:var(--mono); font-size:0.72rem; color:var(--parchment-dim); margin-top:4px;}
+
+  /* ---------- EDUCATION / CERT ---------- */
+  .card{
+    border:1px solid var(--ink-line);
+    border-radius:10px;
+    padding:24px;
+    background:var(--ink-soft);
+  }
+  .card-top{display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap;}
+  .card-title{font-family:var(--display); font-size:1.25rem; font-weight:600;}
+  .card-meta{font-family:var(--mono); font-size:0.78rem; color:var(--gold-soft);}
+  .card-sub{font-family:var(--mono); font-size:0.82rem; color:var(--teal); margin-top:4px; text-transform:uppercase; letter-spacing:0.05em;}
+  .card p{color:var(--parchment-dim); margin-top:12px; font-size:0.96rem;}
+
+  /* ---------- FOOTER / CONTACT ---------- */
+  footer{
+    padding:72px 0 56px;
+    text-align:center;
+  }
+  footer .ar-big{
+    font-family:var(--kufi); font-size:1.1rem; color:var(--gold); margin-bottom:10px;
+  }
+  footer h2{font-size:2.2rem; margin-bottom:16px;}
+  footer p{color:var(--parchment-dim); margin-bottom:28px;}
+  .footer-actions{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-bottom:40px;}
+  .footer-note{font-family:var(--mono); font-size:0.75rem; color:var(--parchment-dim); opacity:0.6;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:700px){
+    .wrap{padding:0 20px;}
+    section{padding-left:0;}
+    .marginalia{
+      position:static;
+      writing-mode:horizontal-tb;
+      transform:none;
+      display:block;
+      font-size:1rem;
+      letter-spacing:2px;
+      margin-bottom:8px;
+    }
+    .lang-item{grid-template-columns:90px 1fr;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    section{opacity:1; transform:none; transition:none;}
+    .skill-tag:hover{transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="monogram">ز</div>
+    <div class="eyebrow"><span class="ar">سيرة ذاتية</span> · Curriculum Vitae</div>
+    <h1 class="name">Zyad Hzaa</h1>
+    <p class="role">Freelance Social Media Manager &amp; Digital Marketer</p>
+    <p class="tagline">Second-year Arabic Language student at Sadat University, building a freelance practice in social media management, digital marketing and organized, detail-first work — across customer-facing roles and remote client work alike.</p>
+    <div class="contact-row">
+      <a class="chip solid" href="mailto:zyadhzaa1@gmail.com">✉ Email me</a>
+      <a class="chip" href="tel:+201069937419">+20 106 993 7419</a>
+      <span class="chip">📍 Sadat, Menoufia, Egypt</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="profile">
+    <span class="marginalia">نبذة</span>
+    <div class="section-head"><span class="section-num">01</span><h2>Profile</h2></div>
+    <p class="lede">I'm a detail-oriented second-year student at the Faculty of Education, Sadat University, majoring in Arabic Language. Alongside my studies, I've built freelance experience in customer service, data organization, social media management and digital marketing. I'm proficient in Microsoft Word and Excel, comfortable adapting quickly to new tools, and committed to finishing work accurately and on time.</p>
+  </section>
+
+  <section id="experience">
+    <span class="marginalia">خبرة</span>
+    <div class="section-head"><span class="section-num">02</span><h2>Experience</h2></div>
+
+    <div class="exp-item">
+      <span class="exp-org">Freelance</span>
+      <span class="exp-role">Social Media Manager &amp; Digital Marketer</span>
+      <p class="exp-desc">Managed social media pages across different platforms — creating, scheduling and publishing engaging content. Planned and executed digital marketing campaigns, monitored page performance and audience engagement, and responded to customer inquiries and messages professionally.</p>
+    </div>
+
+    <div class="exp-item">
+      <span class="exp-org">Etisalat e&amp; — Sadat, Menoufia</span>
+      <span class="exp-role">Security Officer</span>
+    </div>
+
+    <div class="exp-item">
+      <span class="exp-org">Macca Phone</span>
+      <span class="exp-role">Mobile Sales &amp; Maintenance Assistant</span>
+    </div>
+
+    <div class="exp-item">
+      <span class="exp-org">Hospitality</span>
+      <span class="exp-role">Waiter</span>
+    </div>
+  </section>
+
+  <section id="skills">
+    <span class="marginalia">مهارات</span>
+    <div class="section-head"><span class="section-num">03</span><h2>Skills</h2></div>
+    <div class="skill-grid">
+      <span class="skill-tag">Social Media Management</span>
+      <span class="skill-tag">Digital Marketing</span>
+      <span class="skill-tag">Data Entry</span>
+      <span class="skill-tag">Data Organization</span>
+      <span class="skill-tag">Microsoft Excel</span>
+      <span class="skill-tag">Microsoft Word</span>
+      <span class="skill-tag">Computer Skills</span>
+      <span class="skill-tag">Time Management</span>
+      <span class="skill-tag">Typing</span>
+      <span class="skill-tag">Fast Learner</span>
+      <span class="skill-tag">Problem Solving</span>
+    </div>
+  </section>
+
+  <section id="languages">
+    <span class="marginalia">لغات</span>
+    <div class="section-head"><span class="section-num">04</span><h2>Languages</h2></div>
+    <div class="lang-row">
+      <div class="lang-item">
+        <span class="lang-name">Arabic</span>
+        <div>
+          <div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div>
+          <div class="lang-label">Native</div>
+        </div>
+      </div>
+      <div class="lang-item">
+        <span class="lang-name">English</span>
+        <div>
+          <div class="lang-bar"><div class="lang-fill" style="width:60%"></div></div>
+          <div class="lang-label">Conversational</div>
+        </div>
+      </div>
+      <div class="lang-item">
+        <span class="lang-name">French</span>
+        <div>
+          <div class="lang-bar"><div class="lang-fill" style="width:25%"></div></div>
+          <div class="lang-label">Beginner</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <span class="marginalia">تعليم</span>
+    <div class="section-head"><span class="section-num">05</span><h2>Education</h2></div>
+    <div class="card">
+      <div class="card-top">
+        <span class="card-title">Bachelor's — Arabic Language</span>
+        <span class="card-meta">Present</span>
+      </div>
+      <div class="card-sub">Faculty of Education, Sadat University · Sadat, Menoufia · Grade 3.12</div>
+      <p>Studying Arabic Language with a focus on developing strong communication, language and analytical skills — currently pursuing the degree while gaining practical work experience alongside my studies.</p>
+    </div>
+  </section>
+
+  <section id="certificates">
+    <span class="marginalia">شهادات</span>
+    <div class="section-head"><span class="section-num">06</span><h2>Certificates</h2></div>
+    <div class="card">
+      <div class="card-top">
+        <span class="card-title">Introduction to Computer Science</span>
+        <span class="card-meta">April 2026</span>
+      </div>
+      <div class="card-sub">IT Legend</div>
+      <p>Studied computer fundamentals, operating systems, basic networking and essential IT concepts.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ar-big">لنعمل معًا</div>
+    <h2>Let's work together</h2>
+    <p>Open to freelance work in social media management and digital marketing.</p>
+    <div class="footer-actions">
+      <a class="chip solid" href="mailto:zyadhzaa1@gmail.com">✉ zyadhzaa1@gmail.com</a>
+      <a class="chip" href="tel:+201069937419">📞 +20 106 993 7419</a>
+    </div>
+    <div class="footer-note">Zyad Hzaa · Sadat, Menoufia, Egypt</div>
+  </div>
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('section');
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('in-view'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.12});
+    sections.forEach(s=>io.observe(s));
+  } else {
+    sections.forEach(s=>s.classList.add('in-view'));
+  }
+</script>
+
+</body>
+</html>
